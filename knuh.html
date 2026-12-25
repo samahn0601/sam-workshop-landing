@@ -8,7 +8,8 @@
 :root{color-scheme:light dark;
   --bg:light-dark(#fff,#1b1715);--alt:light-dark(#f7ede5,#27201c);--ink:light-dark(#25211e,#f5ede6);--sub:light-dark(#5f564e,#c3b5a9);
   --line:light-dark(#d9cabd,#4b3f37);--red:light-dark(#a84028,#ffab86);--fill:light-dark(#a84028,#b04a30);--pale:light-dark(#f9e0d3,#41281e);
-  --night:light-dark(#25211e,#0f0c0b);--field:light-dark(#fff,#120f0d)}
+  --night:light-dark(#25211e,#0f0c0b);--field:light-dark(#fff,#120f0d);
+  --side:light-dark(#1f5f5b,#8fd0c8);--sidefill:light-dark(#1f5f5b,#2a6f6a);--sidepale:light-dark(#dfece9,#1b2f2c)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:64px;-webkit-text-size-adjust:100%}
@@ -20,9 +21,9 @@ header p{margin:0 0 6px;max-width:900px;font-size:16px;color:#ffe6da}h1{font-siz
 header .lead{font-size:18.5px;line-height:1.65;color:#fff;margin-bottom:6px;max-width:none;text-wrap:balance}header .lead+p{margin-bottom:26px}
 .map{list-style:none;padding:0;margin:0}.map a{color:inherit;text-decoration:none}.map time{font-size:13.5px;color:#ffe6da;font-variant-numeric:tabular-nums}.map b{font-size:15px;line-height:1.3}.map a:hover b{text-decoration:underline}
 .map span{display:grid;place-content:center;text-align:center;font-size:14px;line-height:1.35;font-weight:600;border-radius:8px;padding:6px 4px}
-.map .w{background:#25211e;color:#fff}.map .p{background:#fbe3d6;color:#25211e}.map .r{border:1.5px dashed #ffc9b3;color:#ffe6da;font-weight:500}.map .head span{background:none;font-size:14px;font-weight:700;padding:0}
-@media(min-width:1000px){.map{display:flex;gap:4px}.map li{flex:var(--m) 1 0}.map .head{flex:0 0 76px}.map li>*{display:grid;grid-template-rows:22px 42px 66px 66px;gap:4px}.map b{align-self:start}.map .r{grid-row:3/5}.map .thin .r{writing-mode:vertical-rl;padding:4px 0;letter-spacing:.02em}.map .head span{place-content:center start;text-align:left}}
-@media(max-width:999px){.map br{display:none}.map li>*{display:grid;grid-template-columns:40px 100px minmax(0,1fr) minmax(0,1fr);gap:6px;align-items:stretch;margin-bottom:5px}.map time,.map b{align-self:center}.map span{min-height:44px}.map .r{grid-column:3/5}}
+.map .w{background:#25211e;color:#fff}.map .p{background:#fbe3d6;color:#25211e}.map .t{background:#cfe4df;color:#123f3b}.map .head .t{background:none;color:#fff}.map .r{border:1.5px dashed #ffc9b3;color:#ffe6da;font-weight:500}.map .head span{background:none;font-size:14px;font-weight:700;padding:0}
+@media(min-width:1000px){.map{display:flex;gap:4px}.map li{flex:var(--m) 1 0}.map .head{flex:0 0 76px}.map li>*{display:grid;grid-template-rows:22px 42px 62px 62px 50px;gap:4px}.map b{align-self:start}.map .r{grid-row:3/6}.map .thin .r{writing-mode:vertical-rl;padding:4px 0;letter-spacing:.02em}.map .head span{place-content:center start;text-align:left}}
+@media(max-width:999px){.map br{display:none}.map li>*{display:grid;grid-template-columns:40px 100px minmax(0,1fr) minmax(0,1fr);gap:6px;align-items:stretch;margin-bottom:5px}.map time,.map b{align-self:center}.map span{min-height:44px}.map .r,.map .t{grid-column:3/5}.map .t{min-height:34px}.map .t::before{content:"도구: "}.map .t{display:block;padding:7px 4px}.map .head .t{display:none}}
 @media(max-width:480px){.map li>*{grid-template-columns:34px 78px minmax(0,1fr) minmax(0,1fr);gap:5px}.map b{font-size:14px}.map span{font-size:13.5px}}
 nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:0 max(16px,5vw,calc((100% - 1080px)/2))}
 nav div{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
@@ -36,8 +37,8 @@ b,strong{font-weight:700}button,select,input{font:inherit;color:inherit}button{c
 :focus-visible{outline:3px solid var(--red);outline-offset:2px}
 .app{display:flex;gap:8px;margin:16px 0 6px}.app button{flex:1;max-width:240px;min-height:48px;border:2px solid var(--fill);background:none;border-radius:10px;font-weight:700}
 .app button[aria-pressed=true]{background:var(--fill);color:#fff}
-[data-app=gpt] .claude,[data-app=claude] .gpt{display:none!important}
-:root:not([data-app]) .gpt::before{content:"ChatGPT 앱  ";font-weight:700;color:var(--red)}:root:not([data-app]) .claude::before{content:"Claude 앱  ";font-weight:700;color:var(--red)}
+[data-app=gpt] :is(.claude,.agy):not(.gpt),[data-app=claude] :is(.gpt,.agy):not(.claude),[data-app=agy] :is(.gpt,.claude):not(.agy){display:none!important}
+:root:not([data-app]) .gpt::before{content:"ChatGPT 앱  ";font-weight:700;color:var(--red)}:root:not([data-app]) .claude::before{content:"Claude 앱  ";font-weight:700;color:var(--red)}:root:not([data-app]) .agy::before{content:"Antigravity 앱  ";font-weight:700;color:var(--red)}:root:not([data-app]) .claude.agy::before{content:"Claude, Antigravity 앱  "}
 .steps{list-style:none;padding:0;counter-reset:s}.steps>li{counter-increment:s;position:relative;padding:4px 0 18px 50px;margin:0}
 .steps>li::before{content:counter(s);position:absolute;left:0;top:3px;width:34px;height:34px;border-radius:50%;background:var(--fill);color:#fff;font-weight:700;display:grid;place-items:center;z-index:1}
 .steps>li:not(:last-child)::after{content:"";position:absolute;left:16px;top:38px;bottom:-4px;width:2px;background:var(--line)}
@@ -54,13 +55,15 @@ b,strong{font-weight:700}button,select,input{font:inherit;color:inherit}button{c
 .cards{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:0 36px}
 .cards li{display:grid;grid-template-columns:46px minmax(0,1fr);margin:0;padding:18px 0;border-top:2px solid var(--line)}.cards li>b{font-size:36px;line-height:1.1;font-weight:800;color:var(--red)}.cards strong{display:block;font-size:18px;line-height:1.45}.cards p{margin:4px 0 10px;font-size:16px}
 .cards button{min-height:44px;padding:6px 16px;border:2px solid var(--fill);border-radius:9px;background:none;font-size:15.5px;font-weight:700}.cards button[aria-pressed=true]{background:var(--fill);color:#fff}
+.cards.t li>b{color:var(--side)}.cards.t button{border-color:var(--sidefill)}.cards.t button[aria-pressed=true]{background:var(--sidefill)}
+.side{background:var(--sidepale);border-radius:14px;padding:16px 20px 12px;margin:16px 0 0}.side:first-of-type{margin-top:12px}.side h4{color:var(--side)}.side>p{margin:8px 0;max-width:900px}.side .say,.rest .side2 .say{background:var(--sidefill);border-color:transparent}.side .say [role=textbox],.side .say select,.side2 [role=textbox]{border-bottom-color:#fff;background-color:rgb(255 255 255/.18)}.side .both{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:0 16px}.side+.two{margin-top:16px}
 .stage{border-top:3px solid var(--ink);padding:22px 0 34px;scroll-margin-top:56px}.stage>p{margin:0 0 14px}
 .two{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:16px}.two>div{border-radius:14px;padding:18px 20px 14px}.two p{margin:8px 0}.two ul,.two ol{margin:8px 0;padding-left:20px}
 .write{background:var(--bg);border:2px solid light-dark(#25211e,#8a7568)}.pipe{background:var(--pale)}.pipe h4{color:var(--red)}
 .yes{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:4px 16px;align-items:center;margin-top:12px}.yes>p{margin:0;padding-left:22px}.yes.one{grid-template-columns:minmax(0,1fr)}
 .rest{background:var(--fill);color:#fff;border-radius:14px;padding:18px 22px;margin-bottom:34px}.rest h3{color:#fff}.rest h3 time{color:#ffe6da}.rest p{margin:4px 0}.rest .say{max-width:520px}
 table{width:100%;border-collapse:collapse;margin:12px 0;font-size:16px}th,td{text-align:left;vertical-align:top;padding:10px 14px 10px 0;border-bottom:1px solid var(--line)}th{font-size:15px;color:var(--sub);font-weight:600}
-td code,p code,li code{font:inherit;font-weight:600;background:var(--pale);color:var(--ink);border-radius:5px;padding:1px 6px;-webkit-box-decoration-break:clone;box-decoration-break:clone}.pipe p code,.pipe li code{background:var(--bg)}.rest code{background:#fbe6db!important;color:#25211e!important}
+td code,p code,li code{font:inherit;font-weight:600;background:var(--pale);color:var(--ink);border-radius:5px;padding:1px 6px;-webkit-box-decoration-break:clone;box-decoration-break:clone}.pipe p code,.pipe li code,.side p code{background:var(--bg)}.rest code{background:#fbe6db!important;color:#25211e!important}
 details{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:10px 0;margin:12px 0}table+details{border-top:0;margin-top:0}summary{cursor:pointer;font-weight:700;min-height:32px}.diff{background:var(--bg);border-radius:9px;padding:9px 13px 10px;margin:10px 0 8px;font-size:15.5px;line-height:1.6}.diff small{display:block;color:var(--sub);font-size:14px}mark{background:light-dark(#ffcdb8,#7a3421);color:inherit;border-radius:4px;padding:1px 4px;font-weight:700;-webkit-box-decoration-break:clone;box-decoration-break:clone}.f{white-space:nowrap}.pipe details{border-color:light-dark(#e3b9a5,#6b4433)}
 footer.band{background:#25211e;color:#d9cabd;padding-top:26px;padding-bottom:30px;font-size:15px}footer a{color:#ffab86}
 @media(max-width:820px){.two,.yes{grid-template-columns:minmax(0,1fr)}.yes>p{padding-left:0}}
@@ -73,70 +76,78 @@ footer.band{background:#25211e;color:#d9cabd;padding-top:26px;padding-bottom:30p
 <header class="band">
 <p>경북대학교병원 소아청소년과</p>
 <h1>AI 활용 논문완주 워크숍</h1>
-<p class="lead">네 시간 동안 글 한 편을 글감에서 가상 투고까지 끌고 가면서, 다음 논문에도 쓸 내 파이프라인을 함께 만듭니다.</p>
+<p class="lead">네 시간 동안 글 한 편을 가상 투고까지 끌고 가면서 내 파이프라인을 만들고, AI가 일하는 사이에는 옆에서 작은 도구를 하나 만듭니다.</p>
 <p>날짜와 장소는 정해지면 여기에 적겠습니다.</p>
-<ol class="map" aria-label="네 시간의 순서. 단계마다 글 한 편에서 남는 것과 내 파이프라인에서 고치는 곳">
-<li class="head"><div><time></time><b></b><span>글 한 편</span><span>내 <br>파이프라인</span></div></li>
+<ol class="map" aria-label="네 시간의 순서. 단계마다 글 한 편에서 남는 것, 내 파이프라인에서 고치는 곳, 옆에서 만드는 도구">
+<li class="head"><div><time></time><b></b><span>글 한 편</span><span>내 <br>파이프라인</span><span class="t">도구 하나</span></div></li>
 <li style="--m:17"><a href="#folder"><time>0:00</time><b>여는 이야기</b><span class="r">준비 확인</span></a></li>
 <li style="--m:20"><a href="#s1"><time>0:15</time><b>① 글감</b><span class="w">주장 <br>한 문장</span><span class="p">지도 <br>한 칸</span></a></li>
 <li style="--m:25"><a href="#s2"><time>0:35</time><b>② 저널</b><span class="w">저널과 <br>AI 규정</span><span class="p">사람이 <br>멈출 곳</span></a></li>
-<li style="--m:30"><a href="#s3"><time>1:00</time><b>③ 문헌</b><span class="w">문헌표</span><span class="p">문지기 시험</span></a></li>
+<li style="--m:30"><a href="#s3"><time>1:00</time><b>③ 문헌</b><span class="w">문헌표</span><span class="p">문지기 시험</span><span class="t">만들 것 정하기</span></a></li>
 <li class="thin" style="--m:10"><a href="#b1"><time>1:30</time><b>쉼</b><span class="r">AI는 초안 쓰기</span></a></li>
-<li style="--m:35"><a href="#s4"><time>1:40</time><b>④ 초안</b><span class="w">초안</span><span class="p">스킬 한 줄</span></a></li>
-<li style="--m:20"><a href="#s5"><time>2:15</time><b>⑤ 자체 리뷰</b><span class="w">지적 목록</span><span class="p">심사자 <br>한 명</span></a></li>
+<li style="--m:35"><a href="#s4"><time>1:40</time><b>④ 초안</b><span class="w">초안</span><span class="p">스킬 한 줄</span><span class="t">답을 아는 값 넣기</span></a></li>
+<li style="--m:20"><a href="#s5"><time>2:15</time><b>⑤ 자체 리뷰</b><span class="w">지적 목록</span><span class="p">심사자 <br>한 명</span><span class="t">고쳐서 <br>다시 넣기</span></a></li>
 <li style="--m:20"><a href="#s6"><time>2:35</time><b>⑥ 수정</b><span class="w">수정본</span><span class="p">되돌리는 <br>횟수</span></a></li>
 <li class="thin" style="--m:10"><a href="#b2"><time>2:55</time><b>쉼</b><span class="r">AI는 묶음 만들기</span></a></li>
-<li style="--m:20"><a href="#s7"><time>3:05</time><b>⑦ 투고 묶음</b><span class="w">투고 묶음</span><span class="p">통과 조건</span></a></li>
+<li style="--m:20"><a href="#s7"><time>3:05</time><b>⑦ 투고 묶음</b><span class="w">투고 묶음</span><span class="p">통과 조건</span><span class="t">내 손에 <br>맞추기</span></a></li>
 <li style="--m:17"><a href="#s8"><time>3:25</time><b>⑧ 가상 투고</b><span class="w">접수증</span><span class="p">직접 <br>하는 일</span></a></li>
 <li style="--m:20"><a href="#end"><time>3:40</time><b>마무리</b><span class="w">실제로 <br>낼 때</span><span class="p">다음 논문 <br>폴더</span></a></li>
 </ol>
 </header>
-<nav aria-label="이 페이지의 순서"><div><a href="#before">오기 전에</a><a href="#folder">실습 폴더</a><a href="#cards">글감 카드</a><a href="#today">네 시간</a><a href="#home">돌아가서</a><a href="#rules">지킬 것</a><a href="#stuck">막히면</a></div></nav>
+<nav aria-label="이 페이지의 순서"><div><a href="#before">오기 전에</a><a href="#folder">실습 폴더</a><a href="#cards">글감 카드</a><a href="#tools">도구 카드</a><a href="#today">네 시간</a><a href="#home">돌아가서</a><a href="#rules">지킬 것</a><a href="#stuck">막히면</a></div></nav>
 <main>
 <section class="band">
-<h2>네 시간 뒤에 두 가지를 들고 나갑니다</h2>
+<h2>네 시간 뒤에 세 가지를 들고 나갑니다</h2>
 <div class="gain">
 <div><h3>글 한 편</h3><p>새 자료 없이 쓸 수 있는 논평이나 의견 한 편입니다. 내 주장으로 쓰고, 연습용으로 만든 저널에 가상으로 투고해 접수증까지 받습니다. 연습한 글이니 그대로 실제 저널에 내지는 않습니다.</p></div>
 <div><h3>내 파이프라인</h3><p>단계 표 한 장, 단계마다 AI가 따르는 스킬, 결과를 검사하는 문지기가 든 폴더입니다. 글을 쓰다가 불편한 곳이 나오면 그 자리에서 고칩니다. 다음 논문은 이 폴더를 이어받아 시작합니다.</p></div>
+<div><h3>작은 도구 하나</h3><p>AI가 문헌을 찾고 초안을 쓰는 동안 옆 대화에서 만듭니다. 교정연령 계산기처럼 브라우저에서 열리는 파일 하나입니다. 코드를 몰라도 말로 시키면 되고, 나온 값이 맞는지는 직접 넣어 봅니다.</p></div>
 </div>
+<p class="text">인턴부터 교수까지 할 일은 모두 같습니다. 글감과 도구만 <a href="#who">내 자리에 맞게</a> 고릅니다.</p>
 <p class="text"><b>문지기</b>는 AI가 아니라 정해진 대로만 움직이는 작은 프로그램입니다. 없는 문헌, 철회된 글, 초록에 없는 숫자를 찾아 AI에게 되돌려 보냅니다.</p>
 </section>
 
 <section class="band alt" id="before">
 <h2>오기 전에 네 가지를 해 주세요</h2>
-<p class="text">쓰실 앱을 고르면 그 앱의 방법만 보입니다. 두 앱은 같은 폴더를 쓰고 입력하는 말도 같습니다.</p>
-<div class="app" role="group" aria-label="쓰실 앱"><button type="button" data-set="gpt">ChatGPT</button><button type="button" data-set="claude">Claude</button></div>
+<p class="text">ChatGPT, Claude, 제미나이 가운데 하나만 구독하면 됩니다. 쓰실 앱을 고르면 그 앱의 방법만 보입니다. 폴더도, 입력하는 말도 모두 같습니다.</p>
+<div class="app" role="group" aria-label="쓰실 앱"><button type="button" data-set="gpt">ChatGPT</button><button type="button" data-set="claude">Claude</button><button type="button" data-set="agy">제미나이</button></div>
+<p class="agy text">제미나이를 구독하는 분은 제미나이 대화창 대신 구글의 <b>Antigravity</b> 앱을 씁니다. 내 컴퓨터의 폴더에서 일하는 앱이고, 쓰던 구글 계정으로 그대로 로그인합니다.</p>
 <ol class="steps" style="margin-top:20px">
-<li><b>개인 노트북과 충전기를 챙깁니다</b><p>윈도우나 맥 노트북이면 됩니다. 병원 업무용 컴퓨터는 앱 설치가 막혀 있을 수 있습니다. 태블릿과 휴대폰에서는 실습할 수 없습니다.</p></li>
+<li><b>개인 노트북과 충전기를 챙깁니다</b><p>윈도우나 맥 노트북이면 됩니다. 병원 업무용 컴퓨터는 앱 설치가 막혀 있을 수 있습니다. 앱을 깔 수 없는 노트북이면 <a href="#web">웹으로만 하는 길</a>로 합니다. 태블릿과 휴대폰에서는 실습할 수 없습니다.</p></li>
 <li><b>앱을 설치하고 유료 계정으로 로그인합니다</b>
 <div class="gpt"><p><a href="https://chatgpt.com/download" target="_blank" rel="noopener">chatgpt.com/download</a> 위쪽의 macOS 또는 Windows 단추로 받습니다. 같은 페이지 맨 아래의 ChatGPT Classic은 다른 앱이라 실습할 수 없습니다. 앱을 열었을 때 왼쪽 위에 ChatGPT와 Codex를 고르는 메뉴가 있으면 맞는 앱입니다. 요금제는 Plus 이상이면 됩니다.</p></div>
-<div class="claude"><p><a href="https://claude.ai/claude-code/desktop-download?platform=mac" target="_blank" rel="noopener">맥용</a>이나 <a href="https://claude.ai/claude-code/desktop-download?platform=win" target="_blank" rel="noopener">윈도우용</a>을 받아 설치합니다. 앱을 열어 로그인하고 <b>Code</b> 탭이 보이는지 확인하세요.</p></div></li>
+<div class="claude"><p><a href="https://claude.ai/claude-code/desktop-download?platform=mac" target="_blank" rel="noopener">맥용</a>이나 <a href="https://claude.ai/claude-code/desktop-download?platform=win" target="_blank" rel="noopener">윈도우용</a>을 받아 설치합니다. 앱을 열어 로그인하고 <b>Code</b> 탭이 보이는지 확인하세요.</p></div>
+<div class="agy"><p><a href="https://antigravity.google/download/" target="_blank" rel="noopener">antigravity.google/download</a>에서 맥용이나 윈도우용을 받아 설치합니다. 제미나이를 구독한 개인 구글 계정으로 로그인하고, 역할을 물으면 <b>Knowledge Work</b>를 고릅니다. 요금제는 Google AI Pro 이상을 권합니다. 그보다 아래는 일주일 치 사용량이 정해져 있어 네 시간을 다 못 할 수 있습니다.</p></div></li>
 <li><b>내 대화가 AI 학습에 쓰이지 않게 끕니다</b>
 <div class="gpt"><p>앱에서 <b>⌘+쉼표</b>(윈도우는 <b>Ctrl+쉼표</b>)로 설정을 열고, 왼쪽 위 검색 칸에 <code>학습</code>이라고 적습니다. 나온 항목을 누릅니다.</p><img class="shot" src="data:image/webp;base64,UklGRn4hAABXRUJQVlA4IHIhAACwmwCdASoJAjwBPj0ejEUiIaMQ2PUkMAPEs7d+GKgH6AOABGkuq88Tqa7n8gHJ2GUPVD9o+2P6J+gDxI+kB5gP2M9YD0AegB/gP5f1xvoAfrt6VP7KfCX+0n68ey1qr3jb+wfj74H/1/8af3j9d/xn55+yf2z9ev3f/zPx+/ynkM6v/4nob/G/qD9a/qv7Jf4H9q/k//Hfj3+RXtz8mv731Avyr+L/1z+zfsB/Vf2d9v3+L/MDxatb/2f+z9QX1N+Vf4D/Afsj/kP219kD9n/LX3X+s3+g/KL6AP5D/Ov8L+Z3+f///11/gP9R4xf2//l+wJ/G/6b/t/8P/ov2q+mn+K/3/+T/1P/O/03//9935l/ff+Z/jf3Z/f////oZ/KP6X/pP8B+7H+T////w+7b2dfvF7I/7O/+Eb2m7u7u7u7u7u7u7u7u7u7u7u2Zw5WQ7urHrETI2lpu7u7u7u7vOzQNapptMs7wCOxhW5X50/byc6z3/CPZiEdKuqmHhiUdYd7Iaa1RE+V+Vqe2yy3OThKOrbN3Fc1UJGw9I+v2lUrBDr4qKglZMXUOQgQHdRE1OBzWo7u7u7u7u8At3hXk67zbg4flPINak7HyeqhOnZTZEBVg9nap1vougcvtPZwqTCZnyYLdsrNmkZMzMzMzMzNHFmZmZmZnm3d3d3d3d3d3d9WZmZmZmZmZmZmZmZmZmZmc6h4bI/pdoXWcXvWkowexaUHKQP+WHbbwurK3qqyVcG8FUsp/W4Q0Qy3NWEXNpu7u7u7u7K9SEojjykSHRxgNDd6kvmz4SgdsQWPw5XK7YTXj3LkBymXpxerNPTDxc1tyGFT06Olii7u7u7u7uqsj7PexezRXipuxCDFKnkLzHRQHposXfozwNUSG6yFEq9D9LUInZhepEOxus+b1mZmZmZmIJH8oy2IUVjYRLVUTJ/yU2yt0IhG+JQlbQZu3GTM7ZrSUYPYtKDlH/dgwFb3RfoHIYC9VVVVVVVVVVVVVVVVVVVWRxePpesAUeX8mop8ZlRKPDAeEf3t08GlhXFRNRT4zKiTyQf9izYX2WmN3UqiQkgm115L4H/g/S9JTjyfvvbgQqf/sFt3Vxxu7/QWDORbpdWCui6SDHHrioh6xfEp8DUxgZuTOhaazBOUhvsWXwRZqakPOgGMvLmzJhUpo7SyujpxY9/RqrwgSqrkEk5/MacFnkqIPQPEyRrsOJHGAkJXSfvyvh9/ppzjNeS1V8eXKyYuAn8MbplTYeUNa6Gie8y4A0BZDhV21Ez1iumx2OCq3zr5OI4nhtJIZaTEFSl8Q0+t6Djr3Xw4D/3cwbzx1Ou3FST4zH23nvAovLUS78Gc7BeBYlIIhRbmuEB0aRHm7rMEHKMx49nhk9lyMjNgrcI4ttCgujqHArLTIKdVvJk6F0Zyo9K4wZCqzWR7abX8DgIg8cpnG1Mygohdxoc55f3VbXsXE49R1VL7aOZFb4YAgeNLdNIqPKPlbLz76SBqasRZnkH9h//////////qVfxOm+IJpN/7FI8vP+wvAjytybyJ4xj1VnQb7OiWZfbjz6MQzNrF3d3d3d3d1R45I27OUbHT8FjCzZvFRsUGMyWgeVMZ87l26eDSwriomop8ZlRKPDAd0huBEoz0SeydTYleqqqqqqqqqqqqqqqqqrAgAA/v/Q0AAQn0K++qszi/+dY3XjNhZbn2qsIcnwChCm6ykUikOekZHKQdf3Qd6rz+siPE6BzXLpQtq++P0nugrI+h1KxrNR6GCatxgDbsJKP/dMPYIIcAmsb/+M7ZnjYCCmbc+jpLr8QQNVf3KT4AOU4njKz2/TSZvFcZd7BCBie0+nYdGzafCwnqwnNOllJdzPObClN2smxlcS7+IPIgDINV94TTu7SsH4+FEo7cv18D3rqpCrObYxVhwG4nT5P76Skki7uv4qpZqroPNwfrw/sNm3cauPqMtDOHiKfzPG5bHEGp+Aqq++K3wOiqi1EGIfY5J0I5N5MB4YOjZ9S04X6VpLX6Fa+wK6NSXYsDB0ObehZ7559Ke910N6rXmyoGbNf+KDIkhRHzJetWM3Y9RsmtWoshXVMGj2frs5cs8h2dPHs/5sCMzAB0niYdCSUtaM+Nwpa+CtDgHjbxfRtULyA703Edl2IfixLmTVDDtOPxZHRv2HxnXmZwVxNpGy0u+0Hr2m8TGJK1yDZR5uHfWf4GdvnPbx5MUr3orWagauFYhUxRZY7J9/rbs9Fak5W9uFd/pz+HLhSMWDFW9A3OWe8zpjc1bYVYko6lSqYyPVCFLOPHKeH2C7HjI6Ycl5DpuBIImVb91LkLymD9nf7zUJrx+r8tE0C3yhOYyqAFBHb8UpNjG6Bp0446+LDN4Tv9MvguCnRVn1RgqweD6MRSYSM+P/ZxOTvDsYTpMmbftOytuCvAle/iuv0HLsrKtJoWvM6YMZIgJkQdrpKGrA4k0DynpgMKv2f0N28DM59oAsI/MVFncpqv/lmwMiXPfCyjFhI8G/3bOu/5nLvl9RHNg3XZXH5n/QaZtEn3UR+J7amTieAMfgwCuJ+F6DCjpbqaLjMS/jg1Ws5Dd74GO3FXWwKOeUU2bk5qoWMrjeekDSGESvAX1FDf+ARCVAPOk/uS99zoy7GTTMoe12m+vO5OdZ/8sou58M56qliaPzb2XLecaxeKij214Mh2KqOTaxCfU4vUw5286IorCJTTF1mnkA90LT+pxr6rx7IWUUKl4aMcWGwgYUcKadompHImidm8DHI7GM9NzJ2zBrwHT5iHLOvnyi2PodVsWJgdy7YmcEis72bZ+pY1lNv/nQq3f9sbS6G3EoNJkyVMQ9tRCc/Jc45qLVMEYsusahk2JnQiy6so2pSP8bRUzchkR2U1+9iFUFsqVnBI/jN0Md+JEuDHZo2YlX5BSUiass9NAxIAMv4fTFBrusN1n4HD6PPxaI3TzFsd+6pbdXGsbinzEjJU24T8uEX1n3WKvUPC1eZIKYz2sEIg7NgT0n23IJEF7XkBCHjH3MoR8lbvGS6Uqc+lCYWnjwtJSzb6PVXp0mJrcAXxm2ea75ISI+VSRg44XE4hD+3eSEKtjN4lerPbwZt7gdmeSaJgpPGi4OEIFACZJ1EAY59L5EaRN98oT3JJvxGKz4ARUILgK4uXzxAyLe3pXyHhcMXpM7UQ8vIr8iCkebHyUMVcpIND/adGGLk+3EQ8K/wo5tqY/bYDLX2d3IYiV8pS4Icz+0QjNml9h+d5uoVVh9IFXivpPtIn1vu4arxVKEw8OBRogRWhabOfpRAwG82j//z/+vJ0uTdvk4Y5r0rjvtxPi73Y+SHdH0IegwJpGrWNYT8APbNtisg1+JqtDZM3h8fjk+yWOe4VJovrzg6U2ymWWJOysX1dFnYUii/9Px/LGH46OvtXkK1rgnJcxf2lfqmSQ1DfY+L++pHi236disIjsDcfTC93Jj9IhfaQ5qHkdZnVtBAoTm0er0eMjerVfkN6IIYNEQNjCxPv3fmO4bPj4oMXmA0wQX3e9GA3zn3W/+zojFOM7k2LIA4/F7mhWCs2gMBwkL0HrGX/ECO25GTQwAuTAgc0No05kj1xn/1hzOC5wRGYpi6/6+AHANd2zB+eb8llgAAAAABHjjMXwzzkPePUgA65xLYOhl9g7xoh+iTpu2KkAA75A+AhUjOo1stLGHXCe+5KuJ2mcNDbXD8FwhR2jpf0eIbNWkrHBBRNTs2LaAmUYWPAAtXXdxJvh9Mo3QVWTUtipg5608RaL7dGKRTVFYx0hi5Sr+qAOw7sjk9H9Dn2PUWUjjmVnvPpygKzJts6uBzNCBdyJ3i+t8C9M7FHRlQIcpH9EA0V0H4cgcldutpNmgoT5yofogrHdVNS/bk1N5P2Pby0UQUYBN3DYzE0+L3/uOwP7+nU1ETAqYMxKpzUaJRat/WKFxxwilcmJXca6+B1NUNs91P4cbcGISReUYR5Boyh+a4vbFtq4gvAJ2HZ2pI80EoLRZqq71OOnyjSdWm6P9VD1647lsLQwPyKciLBsHa5b/ZUQUYcoWy7YJ5iw5razZMw6LBZhQhun5e9774theHiHEAITIsiTmNs4A8AH4nXX4og9DJ8uyHnuhT/e5z6WLQG/MqlGE/Qe51JngCnDK66ojja11ER2oX5cWk9mDr689octk3BCzgIIfuMpj8NghUUspAawi21VrGF7lFpNtRRgpw78H2T1ShAGdmhoPZvfG+3A9Ps6g+4ZsSWie04AuLl0LtrFagrQI7Vw+/MTuuzaxqNOXkF18/sI8fVIGBFJ54px6E0C7s3fz9AqJoA8zcxSb+K+sOWnS395oV8hAznMHvcqNuaas0IDkMJwfAYzrib/0a4ktJ/gB3I6o/kOkinjyuY1VLj2dOGFH2f5Waf68HOlQPjdQQ1VUPkkE2SAELiaKdekb2qV0HHpnyQqeGV9i7/80ospjEuhXe5TKyBzXBtFszwl1v9alLDtW4F7Ci/n7v+MfoI0FdpvEkRHMc+Y/oBSNz7/KdVmF3hpqKPgUUD/4R403kEDE/9+11qkDFKkcD1STtBZA8slEAJk+hh/dkl0pDPGnIBFrA12NeyjENNEoVR3gOXUGxzy2Xn8vwABkWn/Thx43UgAeEOsSThOrTo7AjVlDE6X+PZzsqIaftzR3f9KIL6dw/IpJzsqpa9Qm5v3I2ICqitdGM4BLl2G0HeqAK8wifdC+zbGpSOSSlKBHAp2SxSZEtVgbj48Yh01e5iW6OQ3jDbpTbtr3idlYxpvYh1W4It5DXNdcGjRncUUQI8TLnfzfz1IVs9EAfIHI8u2ksauBX+8XQUlLcxTeWJCK8LmeGAMigCvSq9mYPjEUzd8BYtBIid/a33+89Yh5MeV+/dgX4Wcr6YAQgBJ4j03dfDNECJ78l2gUJmLuADMmGcArHZ3PGfx4BJGFzpTPLLYmOXECCCYH//xamReWz89tCOiUmPVxPdC0RR0N7c4i36OrD5oNvKZyB5xfiJRB4JD3psCBY5UlaVOMOq7CcT1YHmDW9Nle64usWhUVI7X0wiVFOkOu4h192asIEC18aiCIfPbA2ZcFvCiSATcxCdUzRamq0pddSk372khDSwq98/cBcIQIp/XcwWxBXHiVy0x2rcNMdBZ2DIX71q4noN35bilqCO9AAFep8j+JScXpC927LlmQPU3JVpcqrCoqErUnxgj9Tu9OAAADRhOo7RL/HjjnnTAeKaEdHh4xNFemtc1zRlMlcdFo9NOvymWlRxrEargSqhqxpy/Dwo1K9F/2XvoMC+cq/thzCK//mj+mjwV21A+PxFt/2gE+hAL8pfibSuGOMhaUaV90o0yBmra08cX76kdZPovRed9/EWtm84tbN5xa2bzi1s3nFrZvOLWfERl2/NRFr0qloMK4wOtn50oJLUM8pSzeI27Lqxg4YA+6Pz/OwnlLR5P3J6NVo1DalROzoWwv/OJigckpKiwaW0rSSGelcf4uDJGagWPxyT1gMx0KoETfAz2OGsFlBlHTBYWLakacaxZ+71RsFUoQfK+28OKeX9uiVGskxB6NxBLJazEpAC9r2WQQBkB1uxjNzw2aFpsZjloP+r2dmpLMwpOzrgHHg/nEWi3W+Mz3qmw+Q3XvXYELw/cfxkubLwLMT4egfrKGaq4WmwAdVBsKquI+zR3P+Bhji5WdAK9HLROaQ1tSevdJt7yF0ExDG5ZCVKm45QmqdAqEQBmrEUhPJ8Vrz2oy2Etwd3ctZwCfOIoX4//fFLtTtoUPNa/jflwYGOjHAnP+q3dqCH6v0eN80iM1qw+mxLKpaAPst447Ppb4idso6ELSQr/Lpp3coO06BD2ozyyksrBvBGJZGFo8XLAOsZgc2WwIqp0e6L5SdIPIZiAGtlzboJg8gRqpcrAbXGiEM48P15OMdBD7O64/GX0WlQu/wicwnjuc/ht4VMJYSqV8BaROQewbEjnXvaMvic9t9s1CQ8PJvYFR/9ueniPU6W913KUDHtufU8JE7Q1KQXRb51TFXQuOpKBVEfbIJ6axjR1x+M1h478xchnycYx4At9vHfva61JOByQtikG5hth8ydfqKD3tY3xHBi7wY+KNz1MVQ5VqGrjG7ocpWsOgnMBnrf8v+M0d6QiO8wiYz8V1NwSMQiHlbGSkJaz/i8kJ2+6YUwhPEJGPx8yTd0Vvcj2L1vN9WuS0Ca3qb/pGGTODPbpMK2gXg08aPHnzR9Nvgy65nP/hhk5GxkftFDvHQrXiZjrgjQ1ToXwE/U0gD/dpivCk6VrEYB5iYv58UqlsoeUQ2BKuQ1+pZhV82UCZyKnM7MwWqacpNSwMicUEnkSK12f4FUdLiEslRyG41xRBDdOFyZfn71j0/rLIMyEi4eQGJNjBAl6Gtjthmeaez8u2S5hsphNYn+KHXTOyULJ3AOBRx/QjF1uL0oXGUtwXCXF/CIyKNgkyQWSUb7rQ2I6RObJFxvhVX1nplZBgF6/h9Ke4MnFrqBXRLfHYlHDSX5oMaPli7H0NmTJP6NQrdHzFqy0udmG6RLWaUtBDbcnKBWf+jLTEHObMQCiA6ohAP2/hjixvgP9EEONwu+x7gh3N32xH/0ZxoSdUrQ3X5RH/EA50pYREskoIAWmrZDKWMus5JD7N6EGjWjycG+3Ucg8NwoYnYadIccm7+RISaXtdahjLYkQQ4VhMWla2Hug5/tcbn61lEddxklDsYzz+aLfTDtdErs+vRjFrv9dxuT2dgaEnDiHJFg6PuHC4Chl1r3C+bm1hiEGU3cXGg1quzzcV5C18PC0Jag+uwU1XbHooLL9XttC2IP41dbjDZdw252JdbCiSSavh9RCq2QOJJ2wiEwncjxrNOba4Xm3DbWt4UbSUH10XrGxtMjIvR/d0e/VGoMGmCEhma0XqF3HdaI6z2nlThknr5CJ+QyXO90YdCq4lmZe0M9sR5tgeWFu9nBe4KPIk5NWfp6LFK4MVaCz3WgdsKiLVxEWdU8DTfetasOzlosNi3YIJKHxhU+Sgw1UogRC0VM01Yye7kCs81ySgm4ManJbhZuGyx6/0kg8pRPTS7K+Xp6AG4xUHwU2k93qJYOJgpKsZ/h3uTetuo6q6eNOOATT/POMVBmKXVKWx+qRjsDbvQeYat7KjPTku02silL5Ixy8BG+dk9DHhN8cjsU3acax3MEYGiboDVEualpc0wZKD1fcRoG8y2sXFkaCG0T3Z98YhAoCz6PN0FUxznqR37VfwHBHhZE+t79Tx8NDwoB5AqMrvF13yLwQKD4vUTBlANwa1XRuvP7NVVdg9vckyvn5TR1tCraIWPjUp4jX0q2LsXVYE06PrewXvfjoFpd+1VtQ2NhzUAKynXxyg13cIRfFvVVgvDThr6ZCKCyR/0I9gO5p7fr/QBEsfyDkzB4lUIRLlF4tehK6ZukmXkJ5gHbwKRRUdbi05i/k4asf6fwt9ZynUv2Fqf8G4zur+xTzuk1EEWo9LY6cyyq81UHm3xpZZGNPPAZGGRfbWxPLUpoyWhuJULmHZMXn/rRdXWxicg1nSnZEc3U5oPY0GkmVnkXKRjoydalb4QGyYsT8O9yBHbEJ1PDN9RK1TIAipTmfBr85ebdJTthrbQDeNQqyW7EpJ7Gce14DkjBcOv9NFb7LS/nSwPbbVnPPHzTiklt9G18/BTNCxvLqXRQTv9H82BPvQQFVKtbcxWTo4wJB8zgA2War1WIYSN7vY5nyo3kOJhP4S8zKNd6JlEOc1H/DacEZ2iIizBZ+J5yqizzz4q/B3SIgvyHAf+jKC2P28poJG7cwMjRSS8L0IqgB6bu8UmUL7q/k8fvclsW7nZzvTTEwyRcjC7kfUW6u1FA6WcsZTFC+ahB2IuUUQKkw/FtYTuhsC8CGHjNyroqGLIFCkQFVRRjmyYowyLhBoNiZcmRYEyMHnJCHnSWWGr7iUjr79l+ke7fZfdQkDe7TYaLaUyl+hSI6blMNPGYdRXZY2rn/JwDA1FNS8ZFDoOBCRWXRN6G5Gj5EU0oUzJOlRluZOcNGIW67veKu1TMnfBhMd+JmuObPf8Jc+EwlqZO2UU9R2yCxsRZ9C9mYc9lIow/mqafgDWBl37Ytr+8niGZ3qQD46GBxCiZVqoyW7+h3XNFHn0f/k0BHurRmoyKk4i7hnx+m1m2uHA2bIDpPfXv6iuSEGd7Rp8rubiTleZYwCw7p/08hiBe8N02E9n/OQnjVb3a7WCg3C/wlRbD7zHddSG+lPItCuSUFttWansB/mGzBl+uq2WVq9v4QKyjUnSoXLWuBrwK5wsYyKDZOo2xKHNueZqCpWKg8ScKwaPMi50u5cozKziCf3/rZ5iYlifTkkXahQ4OfLaCwOVJFrM14yuC7P/xL17jt1fAtu9fx2rDhrgcG8qgtSX27CV+PJwpsiv483vWDXQw70KLu8bOqjGgmQZvpzeeFxLycGVfm3jxSHlU4m+YqQaoxiHQ8WLfsxOqnUdPy8isml2FGs1Lz/eaM3FchrwJkoRRnYRReW+rnXxPYLksPzW27lgyxYRv1nm5sX77NRfFitHrflUZ+8lI1XjznanMe7y7TWSOBRof1/TEtfCoLK/W/O1fkXqKpCZ4AabOXkF+v6HQeeOitPIGI+V24VUC2RJnzmcloz/n6bs7OoC9BHFGDlutxBRt1p5OCJETKVIp+KNrzw6gc+L4DbPOfW9ivpsFjtVoFZRWvyehpL8VyDeY0IVIP4rids5s9LJXutjLWDSnPjVffcBiyGvTi+OtYSafvjf7ZUKpKHz3+2SKKA8CFz8tcCOmMcUU9L8mmzGmwz7exBPJslJdThGOWAvm9PdP6hoRcAZsHK+ZZXq66jgUe3vK3YDEowp0u0qPwYQFWGYZIxTjIWQpCW566P8/bWjvGTsJm5+IrS/D52oIYJ8LXB80tWSwVopwfNw7BWtRwZn9EecMpkpoc2fdGIBu5gaEFE9n91QZeitnr7XgWutrJCKTIGPcWsNPVa90wVVCGiyhCnxpnjtqhIT43x1vu+a9NvnWppGwh34MWNzF1d6vAoTkVYAlGalsweb+pxWzipAsta94L4hl1Uoc4fkWZH+jsP6XjCGTq6zSDkjjqmkquv8nHMWr51v/oluAP4g0pc/JC2eNkxCQ1K2JyXwQP94ZfDs3jnxSDJqUX5yuENST+GDuJr/5VUUZHJXMwL1GVb4ADuM5qXK8wblgDwm5HB0GO6ZqZ0AUIWMkTTiINvnLiGuRxQuqwgt5e0MLObFFxGAX1wW75d6QOoH4chUxqESm3URM1wy/ePfh4qJIwGBdyw/RFl8hjRs/YJnrpLpz16fz+97h81VifOEHDlc0qbcU/qWq24vnEEKFbrIsJsqNjW67JV1pw2nu0XSLYZ7+MDcMYy0FaeK6GljwHxsnFp5A6YNMNfsdkRvZq69aS0gPwxmpdx3WEo0a7kajhUmq7jLzX1eAj6uqIVuap9GWxBINFJXYSbQLJbzwRBQNAtoI3seMZdcIs/DZNarNqxyskWFG0aObVs9XIFoYlfdXWl2yDk8gF2KLguSBO8eE8TGUqOFFqXvhZnaXkP0isjfKrLJYfUzzRELC9v/MF2gPQxeLy4BwyqGIVUfMgQV5Z++KkBBGyAbiasFmKU5vsrZYSxN1XCBB/xPFKFWtjx5u/cLAITZUNOC0iJqy3tRgSvD1jUXzVQQSeaeMSiVUqTAhltuGfNqc3ZLpqib9pR1gKEE7tu1xj0iYAQ1uqDaWDnwb/jEB8gIyThLu7h6v6oH9PfzfriN8pCtJbwZad0sswqke/nchaur3bzw92Gus2sRHn3GgW4KcMl7nn8B/iUi5WxC27sAZQaBn4uF8HpocHTCUAVlSq1xU9ffBPy1oI8zwCqXCgS6GiSvgHBENyJUneM7bxMRoiMwKcom+DNFvEZ8d14cYrrw4EP7MElwBzuXRblxPHfWFxnl1aQFjIMyvrsjMszdCZHeKZz/iAAAAAnYKKFEFFFpf+8KU791UntSzKMbAtsS1M4DIIpjkn9efuY2OUq8cVS9RFVR1sp5kl4ic+EGzAkU4h2VDpzdB8HLH6L6nZ4dh3/unlUnzltYXMz6U8fhp6gmMSz7VEdRqsGT1le5Y9LeXzKhy1teDsS8Q2T0Uc6CR5oK8n+AMDsKqHXVSFviiN2xp09t0LvJHtkCqwGXRfg0ku3Kyk+X99zXaXvhpoznIoZI8Lj84Ff7TmqhFjkPk1n56NXjnh+Q30JDnMhC0sIfBl3/keHNILj/k6gTPFKG0pKCS7pJTLMUULlneXonvJSQBZWSIkfR3cd+OwD4QBWCZAk/3iLZyOyPn7DaU0XeCAZwAd8atnmzIJ+kpq90A9s2FdTOwd4kHfjmfl3qAHYV74JMhOdxRL77YJvubpIUpm5RasklWwn4KcBb2MOeQuDXbPFGKW0jvYZ7H8VWRmk+QX19LLBXKw1FYBzBnBpSCQdRL6bAQqx9wXLHQyYyqyN2fbsGwcfNDnxRSacSs302qs9zVILgrEOcU4pwArmhBti8DqNEQDrGi4cISexwpa+gGXEEGRjGKPTenDkOCcyWl2kcRFi1z+KIg7Y9EdsDo+cQ3+fZ98yftdGiA7XlwwaAXhRViaJ/gK9Q4QQomCbuLHuw+y/maSkB3fvOma971VcTAIJIywej3bF1/JTZ7mJ/hPSS/9+Uzgh2AJikYv2PpIxIwEC5qw5GlcDeuIpBV7BFZI1OZ67/Ih4dC9jyfWyP3BywZzyAQcVQElOboA5QLm0dcRCe0BybJLyQ6xg0YcNx4p3vZhMjTtoCGCyIyczEcD6WYOHZb/gUUmZ78YMS3fxrxMOewKdmsFPTsmKgOS9y2XS1Z08l342EXX+2qYnpurZM3gNQCBVMHcEWYV+a2Q6vO1aMpQdmI9eQEE5WqrUXZ6+4t8Z0okEmxBBc0Nqi043YY7HNllmtmN7ui4AGIVEKMibQcxkARnF9Gp/ORLswhUbrq0ysOa/lIjweSEcB3cTgshPeuUBOLPj2h/57XyNkP+7xyLhC//2j50RiALrNMEex1NLHmNaqkxvUXcSjgFq9kER/FKOEkKM/F/dplmwbAGKix8RyCrGnD4I/DRi7ahhgmLUYBVq2Dqxdpb+9kSzkpPi1zxkmdp9wAedQkSW4++8I/k71XglG1dlRK/h3CGkefsEqd300RVpaOcUBGx+V+waYqv21azr3iTIOZhYIJTURcvpUl+ls/QoWHxZGrDAzFn/QZ1CpXdu2foW9u2foW9u2foW9u2foW9u2foW9u2foW9ux65L9X3iNCWe+ymfhKvvLRAJ8T4SsDYRgH0o4mhCfo3V/uU0OA/TFi27yPxdQ1d54otHWoInovf06DnH9tX9FSy3u58b9um/58cw0NfVfv7Hwq89ElWHIIW85KvxyjujujGAAAAAAAAAAAA=" width="260" height="158" alt="설정 검색 칸에 학습이라고 적자 모델 개선을 위한 데이터 학습 허용 항목이 나온 화면"><p>스위치를 이렇게 끕니다.</p><img class="shot" src="data:image/webp;base64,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" width="363" height="64" alt="모델 개선을 위한 데이터 학습 허용 항목의 스위치가 꺼져 있는 화면"></div>
-<div class="claude"><p><a href="https://claude.ai/settings/data-privacy-controls" target="_blank" rel="noopener">개인정보 설정</a>에서 <b>Help Improve our AI models</b>를 끕니다.</p></div></li>
-<li><b>글감 한 줄을 적어 옵니다</b><p>요즘 진료하면서 ‘이건 좀 다르게 해야 하는데’ 하고 생각한 일이면 됩니다. 덧붙일 말이 있는 논문이 있으면 그 PDF를 가져오세요. 떠오르지 않으면 <a href="#cards">글감 카드</a> 여섯 장에서 고르면 됩니다. 환자를 알아볼 수 있는 자료는 가져오지 않습니다.</p></li>
+<div class="claude"><p><a href="https://claude.ai/settings/data-privacy-controls" target="_blank" rel="noopener">개인정보 설정</a>에서 <b>Help Improve our AI models</b>를 끕니다.</p></div>
+<div class="agy"><p><b>⌘+쉼표</b>(윈도우는 <b>Ctrl+쉼표</b>)로 <b>Settings</b>를 열고, <b>Account</b>에서 <b>Enable Telemetry</b>를 끕니다.</p></div></li>
+<li><b>글감 한 줄을 적어 옵니다</b><p>요즘 진료하면서 ‘이건 좀 다르게 해야 하는데’ 하고 생각한 일이면 됩니다. 덧붙일 말이 있는 논문이 있으면 그 PDF를 가져오세요. 떠오르지 않으면 <a href="#cards">글감 카드</a> 여섯 장에서 고르면 됩니다. 만들어 보고 싶은 작은 도구가 있으면 그것도 한 줄 적어 오세요. 환자를 알아볼 수 있는 자료는 가져오지 않습니다.</p></li>
 </ol>
 </section>
 
 <section class="band" id="folder">
 <h2>실습 폴더는 글 하나를 보내 준비합니다</h2>
 <p class="text">내려받기, 압축 풀기, 폴더 열기는 AI가 합니다. 미리 해 두면 당일이 여유롭고, 못 하셨으면 강의실에서 함께 합니다.</p>
-<div class="app" role="group" aria-label="쓰실 앱"><button type="button" data-set="gpt">ChatGPT</button><button type="button" data-set="claude">Claude</button></div>
+<div class="app" role="group" aria-label="쓰실 앱"><button type="button" data-set="gpt">ChatGPT</button><button type="button" data-set="claude">Claude</button><button type="button" data-set="agy">제미나이</button></div>
 <ol class="steps" style="margin-top:20px">
 <li><b>이 글을 앱에 보냅니다</b>
 <div class="gpt"><a class="open" data-app-link="codex://new?prompt=" href="#ask">ChatGPT 앱에서 열기</a><p>글이 적힌 새 채팅이 열립니다. 읽어 보고 보내기를 누르세요. 단추가 안 되면 글을 복사해 앱의 <b>새 채팅</b>에 붙여넣습니다. 이때 왼쪽 위 이름이 <b>Codex</b>여야 합니다.</p></div>
 <div class="claude"><a class="open" data-app-link="claude://code/new?q=" href="#ask">Claude 앱에서 열기</a><p>글이 적힌 새 세션이 열립니다. 입력창 아래의 폴더 칸에서 <b>Open folder</b>나 <b>Open a folder</b>를 눌러 문서 폴더를 고른 다음 보내기를 누르세요. 단추가 안 되면 글을 복사해 <b>Code</b> 탭에 붙여넣습니다.</p></div>
+<div class="agy"><p>왼쪽 위의 새 프로젝트 단추(폴더에 +가 붙은 그림)를 누르고, <b>Add Folder</b>로 문서 폴더를 고른 다음 <b>Create</b>를 누릅니다. 폴더를 믿는지 물으면 <b>Trust</b>를 누릅니다. 새 대화에 이 글을 복사해 보냅니다.</p></div>
 <div class="say"><pre id="ask">논문 작업 폴더를 준비해 줘.
 1. https://sam-workshop-landing.vercel.app/peds-paper-pipeline.zip 을 다운로드 폴더에 내려받아 줘. 내려받을 수 없으면 거기에 이미 있는 peds-paper-pipeline.zip을 써 줘.
 2. 내 문서 폴더에 '내논문-파이프라인' 폴더를 새로 만들어 거기에 압축을 풀어 줘. 같은 이름이 이미 있으면 그대로 두고 이름 뒤에 2를 붙여 줘.
 3. 그 폴더에서 sh gate/run open 을 실행해 줘. 윈도우는 .\gate\run.cmd open 이야.
 4. 나온 안내를 그대로 보여 주고 멈춰 줘.
 다른 파일은 건드리지 말고, 허용이 필요하면 나에게 물어봐 줘.</pre><button type="button">복사</button></div>
-<p>허용을 묻는 창이 뜨면 내용을 읽고 허용합니다. 1분쯤 지나면 AI가 새 폴더로 <span class="gpt">채팅을</span><span class="claude">세션을</span> 하나 더 엽니다.</p></li>
-<li><b>새로 열린 곳에서 첫마디를 보냅니다</b>
+<p>허용을 묻는 창이 뜨면 내용을 읽고 허용합니다. <span class="gpt">1분쯤 지나면 AI가 새 폴더로 채팅을 하나 더 엽니다.</span><span class="claude">1분쯤 지나면 AI가 새 폴더로 세션을 하나 더 엽니다.</span><span class="agy">1분쯤 지나면 폴더가 만들어졌다고 알려 줍니다. 여는 일은 다음 순서에서 직접 합니다.</span></p></li>
+<li><b><span class="gpt claude">새로 열린 곳에서 첫마디를 보냅니다</span><span class="agy">새 폴더를 열고 첫마디를 보냅니다</span></b>
 <p class="gpt"><b>이 폴더를 신뢰할까요?</b>라는 창이 뜨면 방금 만든 폴더의 이름인지 보고 <b>폴더 신뢰</b>를 누릅니다.</p>
 <p class="claude">이 폴더를 쓸지, 믿는지 물으면 방금 만든 폴더의 이름인지 보고 허용합니다. 문지기는 그때 함께 켜집니다.</p>
-<p>입력창에 <code>준비 확인해줘</code>가 이미 적혀 있습니다. 그대로 보내세요.</p>
+<p class="agy">새 프로젝트 단추를 한 번 더 누르고, <b>Add Folder</b>로 문서 폴더 안의 <b>내논문-파이프라인</b>을 골라 <b>Create</b>를 누릅니다. 폴더를 믿는지 물으면 이름을 보고 <b>Trust</b>를 누릅니다. 문지기는 그때 함께 켜집니다.</p>
+<p class="gpt claude">입력창에 <code>준비 확인해줘</code>가 이미 적혀 있습니다. 그대로 보내세요.</p>
+<p class="agy">새 대화에 <code>준비 확인해줘</code>라고 적어 보냅니다.</p>
 <p class="gpt">처음에는 <b>X 문지기: 꺼져 있습니다</b>라고 나옵니다. 아직 켜지 않아서 그렇고, 다음 순서에서 켭니다.</p></li>
 <li class="gpt"><b>문지기를 켭니다</b>
 <p><b>⌘+쉼표</b>(윈도우는 <b>Ctrl+쉼표</b>)로 설정을 열고, 왼쪽 위 검색 칸에 <code>Hook</code>이라고 적습니다. 나온 <b>Hook</b>을 누릅니다.</p><img class="shot" src="data:image/webp;base64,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" width="260" height="136" alt="설정 검색 칸에 Hook이라고 적자 바로 아래에 나온 Hook 항목에 빨간 테두리를 친 화면">
@@ -145,14 +156,27 @@ footer.band{background:#25211e;color:#d9cabd;padding-top:26px;padding-bottom:30p
 <p class="sub">경고가 나오는 까닭은 훅이 앱의 보호 장치 밖에서 도는 프로그램이기 때문입니다. 이 폴더의 훅 두 개는 문지기를 부르는 일만 합니다. 다른 곳에서 받은 폴더라면 무엇인지 알기 전에는 누르지 마세요.</p></li>
 <li><b>켜졌는지 확인합니다</b>
 <p class="gpt">채팅으로 돌아와 <code>준비 확인해줘</code>를 한 번 더 보냅니다. 답이 끝난 뒤 입력창 위에 이 줄이 보이면 준비가 끝난 것입니다.</p>
-<p class="claude">답이 끝난 뒤 <code>[문지기] 문지기가 켜져 있습니다</code>가 보이면 준비가 끝난 것입니다.</p>
+<p class="claude agy">답이 끝난 뒤 <code>[문지기] 문지기가 켜져 있습니다</code>가 보이면 준비가 끝난 것입니다.</p>
 <div class="gpt"><img class="shot" src="data:image/webp;base64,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" width="415" height="66" alt="입력창 위에 문지기가 켜져 있습니다라는 알림이 뜬 화면"></div></li>
 </ol>
+<details><summary>앱을 깔 수 없을 때, 웹으로만 하는 길</summary>
+<p id="web">ChatGPT, Claude, 제미나이의 웹 대화창으로도 글 한 편을 끝까지 쓸 수 있습니다. 문지기가 돌지 않으니 단계마다 볼 곳을 사람이 직접 봅니다.</p>
+<ol><li><a href="https://sam-workshop-landing.vercel.app/peds-paper-pipeline.zip">peds-paper-pipeline.zip</a>을 받아 압축을 풉니다.</li><li>안에 든 <b class="f">웹으로만.md</b>를 메모장이나 텍스트 편집기로 엽니다. 단계마다 붙일 파일, 보낼 말, 직접 볼 것이 표로 적혀 있습니다.</li><li>표대로 파일을 대화창에 붙이고 말을 보냅니다. 나온 글은 표의 이름으로 저장해 다음 단계에 다시 붙입니다.</li></ol>
+</details>
 </section>
 
-<section class="band alt" id="cards">
-<h2>떠오르는 글감이 없으면 카드에서 고릅니다</h2>
-<p class="text">질문을 읽고 떠오르는 장면이 있는 카드를 고르세요. 카드에는 해 볼 만한 주장 셋, 반대할 동료의 말, 출발할 문헌이 있습니다. 1번은 강사가 시연하는 글감입니다.</p>
+<section class="band alt" id="who">
+<h2>글감과 도구는 내 자리에 맞게 고릅니다</h2>
+<p class="text">여덟 단계와 보낼 말은 모두 같습니다. 꼭 이대로 고르지 않아도 됩니다.</p>
+<table class="stack"><thead><tr><th style="width:14%">나는</th><th style="width:52%">글 한 편</th><th>옆에서 만들 도구</th></tr></thead><tbody>
+<tr><td>인턴</td><td>짧은 논평. 글감 카드에서 고르고, 주장 한 문장에 힘을 씁니다.</td><td>1 교정연령, 2 유지 수액량</td></tr>
+<tr><td>전공의</td><td>최근 읽은 논문에 대한 논평. 내가 본 장면이 던지는 물음도 좋습니다.</td><td>3 체중당 용량, 4 당직표</td></tr>
+<tr><td>펠로우</td><td>의견이나 짧은 종설. 문헌과 반대 근거에 시간을 더 씁니다.</td><td>5 무작위 배정표, 6 두 군 견주기</td></tr>
+<tr><td>교수</td><td>의견. 심사자를 더하고, 옆 사람의 공저자가 되어 읽어 줍니다.</td><td>6 두 군 견주기, 7 학생용 문제 카드</td></tr>
+</tbody></table>
+
+<h3 id="cards" style="margin-top:34px">글감 카드</h3>
+<p class="text">떠오르는 글감이 있으면 그것으로 합니다. 없으면 질문을 읽고 떠오르는 장면이 있는 카드를 고르세요. 카드에는 해 볼 만한 주장 셋, 반대할 동료의 말, 출발할 문헌이 있습니다. 1번은 강사가 시연하는 글감입니다.</p>
 <ul class="cards">
 <li><b>1</b><div><strong>진료실의 대화를 AI가 받아 적을 때</strong><p>아이와 보호자가 번갈아 말한 증상을, 기록에서는 누구의 말로 적었나요?</p><button type="button" data-card="1">1번으로 하기</button></div></li>
 <li><b>2</b><div><strong>열나는 아이의 보호자가 챗봇에게 먼저 물을 때</strong><p>‘챗봇이 이렇게 하라던데요’라는 말을 들었을 때 무엇이라고 답했나요?</p><button type="button" data-card="2">2번으로 하기</button></div></li>
@@ -161,11 +185,24 @@ footer.band{background:#25211e;color:#d9cabd;padding-top:26px;padding-bottom:30p
 <li><b>5</b><div><strong>RSV 예방항체, 모든 영아에게 주어야 할까</strong><p>값을 듣고 접종을 미룬 보호자에게 무엇이라고 말했나요?</p><button type="button" data-card="5">5번으로 하기</button></div></li>
 <li><b>6</b><div><strong>마이코플라스마 폐렴, 독시사이클린을 언제부터 쓸까</strong><p>아지트로마이신을 쓰고도 열이 내리지 않는 아이의 약을 며칠째에 바꾸었나요?</p><button type="button" data-card="6">6번으로 하기</button></div></li>
 </ul>
+
+<h3 id="tools" style="margin-top:34px">도구 카드</h3>
+<p class="text">무엇을 넣으면 무엇이 나와야 하는지, 답을 이미 아는 값 세 가지가 적혀 있습니다. 카드에 없는 것을 만들어도 됩니다. 연습용이니 진료에 쓰지 않고, 실제 환자의 값도 넣지 않습니다.</p>
+<ul class="cards t">
+<li><b>1</b><div><strong>교정연령 계산기</strong><p>재태주수와 태어난 뒤 지난 기간을 넣으면 교정연령이 나옵니다.</p><button type="button" data-tool="1" data-fix="예정일까지 남은 날도 보여줘">1번으로 하기</button></div></li>
+<li><b>2</b><div><strong>유지 수액량 계산기</strong><p>체중을 넣으면 하루 유지 수액량이 나옵니다.</p><button type="button" data-tool="2" data-fix="3분의 2로 줄인 양도 나란히 보여줘">2번으로 하기</button></div></li>
+<li><b>3</b><div><strong>체중당 용량 셈</strong><p>체중, kg당 용량, 최대량, 시럽의 농도를 넣으면 한 번에 몇 mL인지 나옵니다.</p><button type="button" data-tool="3" data-fix="하루 몇 번인지 넣으면 하루 총량도 보여줘">3번으로 하기</button></div></li>
+<li><b>4</b><div><strong>당직표 짜기</strong><p>당직 서는 사람의 별명과 못 서는 날을 넣으면 고르게 나눈 표가 나옵니다.</p><button type="button" data-tool="4" data-fix="주말과 평일을 따로 세서 고르게 해줘">4번으로 하기</button></div></li>
+<li><b>5</b><div><strong>무작위 배정표</strong><p>대상자 수와 블록 크기를 넣으면 A군과 B군이 적힌 표가 나옵니다.</p><button type="button" data-tool="5" data-fix="표를 CSV로 내려받게 해줘">5번으로 하기</button></div></li>
+<li><b>6</b><div><strong>두 군 견주기</strong><p>두 군의 사람 수와 사건 수를 넣으면 절대위험감소와 NNT가 나옵니다.</p><button type="button" data-tool="6" data-fix="백 명 가운데 몇 명인지 점으로 그려줘">6번으로 하기</button></div></li>
+<li><b>7</b><div><strong>학생용 문제 카드</strong><p>문제와 답을 한 줄씩 넣으면 뒤집는 카드와 점수가 나옵니다.</p><button type="button" data-tool="7" data-fix="틀린 것만 다시 풀게 해줘">7번으로 하기</button></div></li>
+<li><b>8</b><div><strong>저널 분량 재기</strong><p>본문과 단어 한도를 넣으면 남은 단어 수가 나옵니다. 누구에게나 쓸모가 있습니다.</p><button type="button" data-tool="8" data-fix="초록과 본문을 따로 세어줘">8번으로 하기</button></div></li>
+</ul>
 </section>
 
 <section class="band" id="today">
 <h2>네 시간 동안 이 말을 차례로 보냅니다</h2>
-<p class="text">검은 칸의 말은 글을 한 단계 앞으로 보내고, 붉은 칸의 말은 내 파이프라인을 한 군데 바꿉니다. 복사해서 <b>실습 폴더의 대화</b>에 보내세요. 밑줄 친 곳은 본인의 글에 맞게 바꿔 씁니다.</p>
+<p class="text">검은 칸의 말은 글을 한 단계 앞으로 보내고, 붉은 칸의 말은 내 파이프라인을 한 군데 바꿉니다. 복사해서 <b>논문 대화</b>에 보내세요. 청록 칸의 말은 같은 폴더에서 새로 연 <b>도구 대화</b>에 보냅니다. 붉은 칸과 청록 칸은 시간이 모자라면 건너뛰고 돌아가서 해도 됩니다. 밑줄 친 곳은 본인의 글에 맞게 바꿔 씁니다.</p>
 <p class="text">AI가 한 단계를 마치면 문지기가 검사하고, 통과하면 멈춰서 기다립니다. 파일을 읽어 본 다음 승인하는 말을 보내야 다음 단계로 넘어갑니다. 입력창에 흐린 글씨로 뜨는 답은 앱이 지은 말이니 쓰지 않습니다.</p>
 
 <section class="stage" id="s1">
@@ -217,14 +254,23 @@ footer.band{background:#25211e;color:#d9cabd;padding-top:26px;padding-bottom:30p
 <details><summary>어느 것이 틀렸는지 보기</summary><p>3번에는 다른 글의 DOI가 적혀 있습니다. AI가 제목으로 다시 찾아 고칩니다. 5번은 철회된 글이고 6번은 세상에 없는 글입니다. 이 둘은 사람에게 넘어옵니다. 뺄지, 다른 글로 바꿀지는 저자가 정합니다. 이렇게 정해 주면 기록이 남고 연습 줄이 완료로 바뀝니다.</p>
 <div class="say"><p>5번 6번은 빼 주세요</p><button type="button">복사</button></div></details></div>
 </div>
+<div class="side"><h4>AI가 문헌을 찾는 동안, 옆에서 도구 하나</h4>
+<p>논문 대화는 그대로 두고 같은 폴더에서 <b>새 대화</b>를 엽니다. <span class="gpt">메뉴의 <b>파일 &gt; 새 채팅</b>을 누르면 됩니다.</span><span class="claude"><b>⌘+N</b>(윈도우는 <b>Ctrl+N</b>)을 누르고, 폴더 칸이 <b>내논문-파이프라인</b>인지 봅니다.</span><span class="agy"><b>⌘+N</b>(윈도우는 <b>Ctrl+N</b>)을 누르고, 프로젝트가 <b>내논문-파이프라인</b>인지 봅니다.</span></p>
+<p><a href="#tools">도구 카드</a>를 골랐으면 번호로 보냅니다.</p>
+<div class="both"><div class="say"><p>도구 만들자</p><button type="button">복사</button></div><div class="say"><p>도구 카드 <select id="f-tool" aria-label="도구 카드 번호"><option selected>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option></select>번으로 하자</p><button type="button">복사</button></div></div>
+<p>무엇을 넣으면 무엇이 나와야 하는지, 답을 이미 아는 값 세 가지, 어디서 쓸지를 묻습니다. 카드에 적힌 그대로면 ‘카드대로 해줘’라고 답하고 논문 대화로 돌아옵니다. 코드는 읽지 않아도 됩니다.</p></div>
 <div class="yes"><p><b>내가 정할 것.</b> 쓸 문헌을 고르고, 반대 근거가 정말 내 주장과 반대인지 봅니다.</p><div><div class="say"><p>3단계 승인</p><button type="button">복사</button></div></div></div>
 </section>
 
-<section class="rest" id="b1"><h3>쉬는 시간 <time>1:30부터 10분</time></h3><p>나가기 전에 이 말을 보내 두면, 돌아왔을 때 초안이 나와 있습니다. 노트북은 덮지 마세요. 덮으면 AI도 멈춥니다.</p><div class="say"><p>초안 써줘</p><button type="button">복사</button></div></section>
+<section class="rest" id="b1"><h3>쉬는 시간 <time>1:30부터 10분</time></h3><p>나가기 전에 이 말을 보내 두면, 돌아왔을 때 초안이 나와 있습니다. 노트북은 덮지 마세요. 덮으면 AI도 멈춥니다.</p><div class="say"><p>초안 써줘</p><button type="button">복사</button></div><p>도구 대화도 한 번 봅니다. 물은 것에 답해 두면 쉬는 동안 도구도 만들어집니다.</p></section>
 
 <section class="stage" id="s4">
 <h3>④ 초안 <time>1:40부터 35분</time></h3>
-<p>매끄러운지가 아니라 근거가 맞는지부터 읽습니다. <b class="f">작업/4_초안.md</b>와 <b class="f">작업/3_문헌.csv</b>를 나란히 엽니다.</p>
+<div class="side"><h4>초안을 읽기 전에, 도구부터 시험합니다</h4>
+<p>답을 이미 아는 값 세 가지를 도구에 직접 넣어 보고, 나온 값을 도구 대화에 그대로 적습니다. 맞았는지는 문지기가 견줍니다.</p>
+<div class="say"><p>1번 <span id="f-v1" role="textbox" aria-label="1번에서 나온 값" contenteditable="plaintext-only" spellcheck="false">나온 값</span>, 2번 <span id="f-v2" role="textbox" aria-label="2번에서 나온 값" contenteditable="plaintext-only" spellcheck="false">나온 값</span>, 3번 <span id="f-v3" role="textbox" aria-label="3번에서 나온 값" contenteditable="plaintext-only" spellcheck="false">나온 값</span> 나왔어</p><button type="button">복사</button></div>
+<p>예를 들면 <code>1번 8주 0일, 2번 8주 0일, 3번 5주 8일 나왔어</code>입니다. 3번의 맞는 답은 6주 1일이라 문지기가 짚고, AI가 도구를 고칩니다.</p></div>
+<p style="margin-top:20px">매끄러운지가 아니라 근거가 맞는지부터 읽습니다. <b class="f">작업/4_초안.md</b>와 <b class="f">작업/3_문헌.csv</b>를 나란히 엽니다.</p>
 <div class="two">
 <div class="write"><h4>글 한 편</h4>
 <ol><li>문장 끝의 번호를 따라가 문헌표의 근거 문장을 찾습니다.</li><li>두 문장을 나란히 놓고, 초안이 근거보다 세게 말하지 않는지 봅니다.</li><li>근거 문장에서 옮기지 않은 절반이 있는지 봅니다.</li></ol>
@@ -252,6 +298,8 @@ footer.band{background:#25211e;color:#d9cabd;padding-top:26px;padding-bottom:30p
 <p>우리 과에서 늘 까다롭게 묻는 분으로 바꿔 적습니다. 실제 이름은 적지 않습니다.</p>
 <div class="diff"><small>리뷰 스킬, ‘심사자’</small>외래 의사, 근거를 따지는 사람, 반대편, <mark>신생아 전문의</mark></div></div>
 </div>
+<div class="side"><h4>심사를 기다리는 동안, 고친 도구를 다시</h4>
+<p>도구가 틀렸던 분은 도구 대화로 갑니다. AI가 고쳤으면 세 가지를 <b>모두</b> 다시 넣어 보고 나온 값을 보냅니다. 고치기 전에 넣어 본 값은 문지기가 받지 않습니다.</p></div>
 <div class="yes one"><p><b>내가 정할 것.</b> 받아들일 지적의 번호를 고릅니다. 고른 번호는 다음 단계의 첫마디에 넣습니다.</p></div>
 </section>
 
@@ -271,7 +319,7 @@ footer.band{background:#25211e;color:#d9cabd;padding-top:26px;padding-bottom:30p
 <div class="yes"><p><b>내가 정할 것.</b> 바뀐 문장이 내 뜻과 맞는지 봅니다. 그다음 옆 사람이 공저자가 되어 읽어 주면 6-1단계도 승인합니다.</p><div><div class="say"><p>6단계 승인</p><button type="button">복사</button></div><div class="say"><p>6-1단계 승인</p><button type="button">복사</button></div></div></div>
 </section>
 
-<section class="rest" id="b2"><h3>쉬는 시간 <time>2:55부터 10분</time></h3><p>6-1단계까지 승인했는지 보고, 이 말을 보내 둡니다.</p><div class="say"><p>투고 묶음 만들어줘</p><button type="button">복사</button></div></section>
+<section class="rest" id="b2"><h3>쉬는 시간 <time>2:55부터 10분</time></h3><p>6-1단계까지 승인했는지 보고, 이 말을 보내 둡니다.</p><div class="say"><p>투고 묶음 만들어줘</p><button type="button">복사</button></div><p>도구 대화에는 고치고 싶은 것을 한 가지 보냅니다.</p><div class="side2"><div class="say"><p><span id="f-fix" role="textbox" aria-label="도구에서 고칠 것" contenteditable="plaintext-only" spellcheck="false">예정일까지 남은 날도 보여줘</span></p><button type="button">복사</button></div></div></section>
 
 <section class="stage" id="s7">
 <h3>⑦ 투고 묶음 <time>3:05부터 20분</time></h3>
@@ -285,6 +333,8 @@ footer.band{background:#25211e;color:#d9cabd;padding-top:26px;padding-bottom:30p
 <p>문지기는 저자정보에 적힌 이름과 소속만 찾습니다. 병원의 약칭은 이렇게 따로 알려 주면, 심사용 원고에 남아 있을 때 되돌립니다.</p>
 <div class="diff"><small>7번 줄, 통과 조건</small>이름 없음, 같은 글, <mark>없어야 함: KNUH, our hospital</mark></div></div>
 </div>
+<div class="side"><h4>내 손에 맞춘 도구를 다시</h4>
+<p>한 가지를 고치면 다른 곳이 틀어지기도 합니다. 세 가지를 모두 다시 넣어 보고 나온 값을 보냅니다.</p></div>
 <div class="yes"><p><b>내가 정할 것.</b> 저자의 순서와 AI 사용 고지입니다. AI가 정하지 않습니다.</p><div><div class="say"><p>7단계 승인</p><button type="button">복사</button></div></div></div>
 </section>
 
@@ -306,7 +356,7 @@ footer.band{background:#25211e;color:#d9cabd;padding-top:26px;padding-bottom:30p
 
 <section class="stage" id="end" style="padding-bottom:0">
 <h3>마무리 <time>3:40부터 20분</time></h3>
-<p class="text">옆 사람에게 <b class="f">파이프라인.md</b>를 보여 주고, 내가 바꾼 곳 가운데 가장 쓸 만한 한 군데를 말해 봅니다. 그 표가 다음 논문의 출발점입니다.</p>
+<p class="text">옆 사람에게 <b class="f">파이프라인.md</b>와 내 도구를 보여 주고, 내가 바꾼 곳 가운데 가장 쓸 만한 한 군데를 말해 봅니다. 그 표가 다음 논문의 출발점입니다.</p>
 </section>
 </section>
 
@@ -322,6 +372,7 @@ footer.band{background:#25211e;color:#d9cabd;padding-top:26px;padding-bottom:30p
 <tr><td><code>다음 논문 폴더를 만들어줘. 이번에는 증례보고야</code></td><td>내가 고친 스킬을 가지고 새 폴더를 만듭니다. 원저, 증례보고, 종설의 지도가 들어 있습니다.</td></tr>
 <tr><td><code>거절됐어. 다른 학술지에 다시 낼 준비를 하자</code></td><td>새 저널의 규정부터 다시 봅니다. 결과와 주장은 바꾸지 않습니다.</td></tr>
 <tr><td><code>심사 의견 답변 준비해줘</code></td><td>학술지와 병원이 허용하는지 먼저 묻고 답변 초안을 만듭니다.</td></tr>
+<tr><td><code>도구 하나 더 만들자</code></td><td>새 대화에서 다른 도구를 만듭니다. <code style="white-space:nowrap">도구 고쳐줘</code>라고 하면 만든 것을 고칩니다.</td></tr>
 </tbody></table>
 <h3 style="margin-top:28px">오늘 쓴 글을 실제 저널에 내려면</h3>
 <ol class="text"><li><code>저널 고르자</code>부터 다시 합니다. 그 저널의 AI 규정으로 초안 방식을 새로 정하고, 다듬기만 되는 곳이면 글을 내가 새로 씁니다.</li><li>인용한 글의 원문을 모두 엽니다. 문지기는 초록까지만 보니, 저자가 끝까지 읽고 근거를 확인합니다.</li><li>공저자의 동의를 받고, 로그인과 서약과 제출은 직접 합니다.</li></ol>
@@ -332,6 +383,7 @@ footer.band{background:#25211e;color:#d9cabd;padding-top:26px;padding-bottom:30p
 <h2>이것만은 지켜 주세요</h2>
 <ul class="text">
 <li><b>넣지 않는 것.</b> 환자를 알아볼 수 있는 자료를 넣지 않습니다. 이름과 등록번호뿐 아니라, 드문 특징과 날짜를 함께 적은 이야기도 그렇습니다. 심사를 맡은 남의 원고, 허락받지 않은 공저자의 원고, 비밀번호도 넣지 않습니다.</li>
+<li><b>도구.</b> 오늘 만든 도구는 연습용입니다. 진료에 쓰지 않고, 실제 환자의 값도 넣지 않습니다. 나온 숫자를 논문에 쓰려면 다른 방법으로 한 번 더 계산합니다.</li>
 <li><b>사람이 하는 것.</b> 로그인, 서약과 동의, 마지막 제출, 메일 발송은 언제나 사람이 합니다.</li>
 <li><b>밝히는 것.</b> AI 사용 규정은 저널마다 다릅니다. 투고 안내를 먼저 읽고 요구하는 대로 밝힙니다. 폴더의 <b class="f">작업/문지기_기록.md</b>가 근거가 됩니다. 하지 않은 일은 적지 않습니다.</li>
 <li><b>문지기가 못 하는 것.</b> 문헌이 있는지, 숫자가 초록에 있는지는 보지만 그 숫자의 뜻이 맞는지는 모릅니다. 등록번호처럼 보이는 숫자는 보내기 전에 막지만 이름과 이야기는 알아보지 못합니다. 그래서 단계마다 사람이 읽고 승인합니다.</li>
@@ -344,11 +396,16 @@ footer.band{background:#25211e;color:#d9cabd;padding-top:26px;padding-bottom:30p
 <table class="stack"><thead><tr><th style="width:36%">이럴 때</th><th>이렇게</th></tr></thead><tbody>
 <tr><td>늦게 왔거나 뒤처졌습니다</td><td><code>예시로 3단계까지 채워줘</code>를 보냅니다. 끝난 예시가 들어와 다음 단계부터 함께 할 수 있습니다. 숫자는 지금 하는 단계의 바로 앞 번호로 바꾸세요. 쓰던 파일은 따로 보관됩니다.</td></tr>
 <tr><td>AI가 엉뚱한 일을 합니다</td><td>정지 단추를 누르고 <code>지금 어디까지 했어?</code>라고 묻습니다.</td></tr>
+<tr><td>앱을 깔 수 없습니다</td><td><a href="#web">웹으로만 하는 길</a>로 합니다. 옆자리 분과 한 화면으로 해도 됩니다.</td></tr>
 <tr><td>파일을 못 내려받는다고 합니다</td><td><a href="https://sam-workshop-landing.vercel.app/peds-paper-pipeline.zip">peds-paper-pipeline.zip</a>을 눌러 다운로드 폴더에 받은 다음 같은 글을 다시 보냅니다. 압축은 풀지 않아도 됩니다.</td></tr>
 <tr class="gpt"><td>새 채팅이 안 열립니다</td><td><b>⌘+O</b>(윈도우는 <b>Ctrl+O</b>)를 눌러 문서 폴더 안의 <b>내논문-파이프라인</b>을 고르고 <code>준비 확인해줘</code>를 보냅니다.</td></tr>
 <tr class="claude"><td>새 세션이 안 열립니다</td><td><b>Code</b> 탭의 입력창 아래 폴더 칸에서 <b>Open folder</b>나 <b>Open a folder</b>를 눌러 문서 폴더 안의 <b>내논문-파이프라인</b>을 고릅니다. 옆 칸은 <b>Local</b>이어야 합니다. 그다음 <code>준비 확인해줘</code>를 보냅니다.</td></tr>
 <tr class="gpt"><td><b>[문지기]</b> 줄이 한 번도 안 보입니다</td><td>문지기가 꺼져 있습니다. <a href="#folder">문지기 켜기</a>를 다시 합니다. 폴더를 옮기면 다시 켜야 합니다.</td></tr>
 <tr class="claude"><td><b>[문지기]</b> 줄이 한 번도 안 보입니다</td><td>폴더를 믿는다고 허용한 다음 새 세션을 열고 <code>준비 확인해줘</code>를 다시 보냅니다.</td></tr>
+<tr class="agy"><td>새 폴더가 안 보입니다</td><td>왼쪽 위의 새 프로젝트 단추에서 <b>Add Folder</b>로 문서 폴더 안의 <b>내논문-파이프라인</b>을 고르고 <b>Create</b>를 누릅니다. 새 대화(<b>⌘+N</b>, 윈도우는 <b>Ctrl+N</b>)에 <code>준비 확인해줘</code>를 보냅니다.</td></tr>
+<tr class="agy"><td><b>[문지기]</b> 줄이 한 번도 안 보입니다</td><td>입력창 위에 <b>Restricted Mode</b>라고 보이면 그 옆의 <b>Trust</b>를 누르고, 새 대화에서 <code>준비 확인해줘</code>를 다시 보냅니다.</td></tr>
+<tr><td>그래도 <b>[문지기]</b> 줄이 안 보입니다</td><td><code>문지기를 네가 직접 돌려줘</code>를 보냅니다. AI가 단계마다 문지기를 대신 부릅니다.</td></tr>
+<tr><td>도구가 안 열립니다</td><td>문서 폴더의 <b>내논문-파이프라인</b> 안에 있는 <b>도구</b> 폴더에서 <b class="f">내도구.html</b>을 두 번 누릅니다.</td></tr>
 <tr class="gpt"><td>폴더나 파일을 볼 수 없다고 합니다</td><td>왼쪽 위 이름이 <b>ChatGPT</b>로 되어 있으면 눌러서 <b>Codex</b>로 바꾸고 새 채팅을 엽니다.</td></tr>
 <tr class="claude"><td>파일을 고칠 때마다 묻습니다</td><td>입력창 아래의 모드에서 <b>Accept edits</b>를 고릅니다. 명령을 실행할 때는 계속 묻습니다.</td></tr>
 <tr><td><b>AI에게 보내지 않았습니다</b>라고 나옵니다</td><td>등록번호나 주민등록번호처럼 보이는 숫자가 들어 있어 문지기가 막은 것입니다. 지우고 다시 보냅니다. 환자의 번호가 아니면 숫자 앞의 ‘등록번호’ 같은 말을 빼면 됩니다.</td></tr>
@@ -357,11 +414,12 @@ footer.band{background:#25211e;color:#d9cabd;padding-top:26px;padding-bottom:30p
 <tr><td>병원 망에서 앱이 멈춰 있습니다</td><td>휴대폰의 핫스팟으로 바꿔 연결해 봅니다.</td></tr>
 <tr class="gpt"><td>사용 한도가 찼다고 합니다</td><td>풀리는 시각까지 옆자리 분과 한 화면으로 합니다. 얼마 남지 않았다고 미리 알려 주면 입력창의 모델 이름을 눌러 <b>GPT-6 Luna</b>로 바꾸세요. 같은 요금제로 훨씬 오래 씁니다.</td></tr>
 <tr class="claude"><td>사용 한도가 찼다고 합니다</td><td>풀리는 시각까지 옆자리 분과 한 화면으로 합니다. 얼마 남지 않았다고 미리 알려 주면 입력창의 모델을 <b>Sonnet</b>으로 바꾸세요. Opus보다 사용량을 덜 씁니다.</td></tr>
+<tr class="agy"><td>사용 한도가 찼다고 합니다</td><td>풀리는 시각까지 옆자리 분과 한 화면으로 합니다. 남은 양은 <b>Settings</b>의 <b>Usage</b>에서 봅니다. 얼마 남지 않았으면 입력창에서 더 가벼운 모델로 바꾸세요.</td></tr>
 <tr><td>윈도우에서 관리자 권한을 묻습니다</td><td>앱이 명령을 따로 가둬 돌릴 자리를 처음 한 번 만드는 것입니다. 앱 이름을 확인하고 허용합니다.</td></tr>
 </tbody></table>
 </section>
 </main>
-<footer class="band"><p style="margin-top:0">AI 활용 논문완주 워크숍, 경북대학교병원 소아청소년과. 강사 안상현, 단국대학교병원 AX 센터장 · 가정의학과 임상부교수</p><p>공식 안내: <a href="https://learn.chatgpt.com/docs/hooks.md" target="_blank" rel="noopener">ChatGPT 훅</a>, <a href="https://learn.chatgpt.com/docs/build-skills" target="_blank" rel="noopener">ChatGPT 스킬</a>, <a href="https://learn.chatgpt.com/docs/pricing" target="_blank" rel="noopener">ChatGPT 사용량</a>, <a href="https://code.claude.com/docs/en/desktop" target="_blank" rel="noopener">Claude Code 탭</a></p></footer>
+<footer class="band"><p style="margin-top:0">AI 활용 논문완주 워크숍, 경북대학교병원 소아청소년과. 강사 안상현, 단국대학교병원 AX 센터장 · 가정의학과 임상부교수</p><p>공식 안내: <a href="https://learn.chatgpt.com/docs/hooks.md" target="_blank" rel="noopener">ChatGPT 훅</a>, <a href="https://learn.chatgpt.com/docs/build-skills" target="_blank" rel="noopener">ChatGPT 스킬</a>, <a href="https://learn.chatgpt.com/docs/pricing" target="_blank" rel="noopener">ChatGPT 사용량</a>, <a href="https://code.claude.com/docs/en/desktop" target="_blank" rel="noopener">Claude Code 탭</a>, <a href="https://antigravity.google/docs/hooks/" target="_blank" rel="noopener">Antigravity 훅</a>, <a href="https://antigravity.google/docs/settings/" target="_blank" rel="noopener">Antigravity 설정</a></p></footer>
 <script>{
 const $=(q,r=document)=>r.querySelector(q),$$=(q,r=document)=>[...r.querySelectorAll(q)],root=document.documentElement;
 // 고른 앱과 바꿔 적은 말은 이 브라우저에만 남긴다
@@ -369,12 +427,17 @@ const KEY='knuh-peds',load=()=>{try{return JSON.parse(localStorage.getItem(KEY))
 let s={app:'gpt',fill:{}};
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}};
 const fills=$$('.say [role=textbox],.say select'),card=$('#f-card'),first={};
+// 도구 카드를 고르면 번호와, 그 카드에 적힌 고쳐 볼 말이 함께 바뀐다. 직접 고쳐 적은 말은 그대로 둔다
+const tool=$('#f-tool'),fix=$('#f-fix'),fixes=Object.fromEntries($$('[data-tool]').map(b=>[b.dataset.tool,b.dataset.fix]));
+const pick=n=>{s.fill['f-tool']=n;if(Object.values(fixes).includes(val(fix).trim()))s.fill['f-fix']=val(fix,fixes[n])};
 const val=(e,v)=>{const k=e.tagName==='SELECT'?'value':'textContent';if(v!==undefined)e[k]=v;return e[k]};
-const show=()=>{root.dataset.app=s.app;$$('[data-set]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.set===s.app));$$('[data-card]').forEach(b=>{const on=s.fill['f-card']===b.dataset.card;b.setAttribute('aria-pressed',on);b.textContent=on?b.dataset.card+'번을 골랐습니다':b.dataset.card+'번으로 하기'})};
-const start=d=>{const x=d&&d.fill?d:load();s={app:x.app==='claude'?'claude':'gpt',fill:{...x.fill}};fills.forEach(e=>{first[e.id]??=val(e);const v=s.fill[e.id];if(typeof v==='string'&&v.trim())val(e,v.slice(0,120))});show()};
+const show=()=>{root.dataset.app=s.app;$$('[data-set]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.set===s.app));$$('[data-card]').forEach(b=>{const on=s.fill['f-card']===b.dataset.card;b.setAttribute('aria-pressed',on);b.textContent=on?b.dataset.card+'번을 골랐습니다':b.dataset.card+'번으로 하기'});$$('[data-tool]').forEach(b=>{const on=s.fill['f-tool']===b.dataset.tool;b.setAttribute('aria-pressed',on);b.textContent=on?b.dataset.tool+'번을 골랐습니다':b.dataset.tool+'번으로 하기'})};
+const start=d=>{const x=d&&d.fill?d:load();s={app:['claude','agy'].includes(x.app)?x.app:'gpt',fill:{...x.fill}};fills.forEach(e=>{first[e.id]??=val(e);const v=s.fill[e.id];if(typeof v==='string'&&v.trim())val(e,v.slice(0,120))});show()};
 $$('[data-set]').forEach(b=>b.addEventListener('click',()=>{const y=b.getBoundingClientRect().top;s.app=b.dataset.set;show();save();scrollBy({top:b.getBoundingClientRect().top-y,behavior:'instant'})}));
-fills.forEach(e=>{e.addEventListener('input',()=>{s.fill[e.id]=val(e);show();save()});e.addEventListener('keydown',k=>{if(k.key==='Enter'&&e.isContentEditable)k.preventDefault()});e.addEventListener('blur',()=>{if(!val(e).trim())val(e,first[e.id])})});
+fills.forEach(e=>{e.addEventListener('input',()=>{e===tool?pick(val(e)):s.fill[e.id]=val(e);show();save()});e.addEventListener('keydown',k=>{if(k.key==='Enter'&&e.isContentEditable)k.preventDefault()});e.addEventListener('blur',()=>{if(!val(e).trim())val(e,first[e.id])})});
 $$('[data-card]').forEach(b=>b.addEventListener('click',()=>{val(card,s.fill['f-card']=b.dataset.card);show();save()}));
+$$('[data-tool]').forEach(b=>b.addEventListener('click',()=>{pick(val(tool,b.dataset.tool));show();save()}));
+$$('a[href="#web"]').forEach(a=>a.addEventListener('click',()=>{$('#web').closest('details').open=true}));
 $$('[data-app-link]').forEach(a=>{a.href=a.dataset.appLink+encodeURIComponent($('#ask').textContent)});
 const words=box=>[...box.childNodes].map(n=>n.id in first?val(n).replace(/\s+/g,' ').trim()||first[n.id]:n.textContent).join('').trim();
 const old=t=>{const a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.append(a);a.select();let ok=false;try{ok=document.execCommand('copy')}catch(e){}a.remove();return ok};
